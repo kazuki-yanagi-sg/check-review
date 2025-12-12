@@ -1,0 +1,13 @@
+services:
+  rag-checker:
+    build: .
+    image: rag-checker
+    volumes:
+      - .:/app
+      - ./.git:/app/.git # Mount .git to access git info if needed
+    env_file:
+      - .env
+    environment:
+      - CURRENT_BRANCH=${CURRENT_BRANCH}
+      - PROJECT_ROOT=/app
+      - DIFF_CONTENT=${DIFF_CONTENT}
